@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vikas Thamke — Data Engineer Portfolio
 
-## Getting Started
+A premium personal brand website built with Next.js 15, React 19, Tailwind CSS v4, and Framer Motion. Dark-mode-first, WCAG-conscious, and optimised for the 30-second recruiter scan.
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js 15 (App Router, React Server Components, static generation)
+- **UI:** Tailwind CSS v4, shadcn-style component primitives, Lucide icons
+- **Motion:** Framer Motion (scroll reveal, stagger — all reduced-motion aware)
+- **Forms:** React Hook Form + Zod validation
+- **Content:** Typed data files (`src/data`) + markdown blog (`content/blog`)
+- **Analytics:** Vercel Analytics
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in values (both optional for local dev)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+├── content/blog/          # Markdown blog posts (frontmatter-driven)
+├── public/
+│   ├── resume/            # ATS-friendly resume PDF
+│   └── images/projects/   # Project screenshots & architecture diagrams (TODO)
+└── src/
+    ├── app/               # App Router pages, sitemap, robots, RSS, OG image
+    ├── components/
+    │   ├── ui/            # Button, Card, Badge, Input (shadcn-style)
+    │   ├── layout/        # Navbar, Footer, ThemeProvider, ThemeToggle
+    │   ├── motion/        # FadeIn / Stagger scroll-reveal primitives
+    │   ├── home/          # Hero, TechStack
+    │   ├── projects/      # ProjectCard, ProjectExplorer, PipelineDiagram
+    │   ├── github/        # Live GitHub integration (ISR, 1h revalidate)
+    │   ├── contact/       # Validated contact form
+    │   └── shared/        # Container, Section, SectionHeading
+    ├── data/              # ← ALL site content lives here (typed)
+    ├── lib/               # utils, blog engine, GitHub API client
+    └── types/             # Shared TypeScript types
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Updating content
 
-## Learn More
+Everything a recruiter reads comes from `src/data`:
 
-To learn more about Next.js, take a look at the following resources:
+| File | Contains |
+|---|---|
+| `site.ts` | Name, headline, contact links, SEO defaults, impact stats |
+| `projects.ts` | Full case studies (metrics, STAR, diagrams, SQL examples) |
+| `skills.ts` | Skill categories with honest proficiency labels |
+| `experience.ts` | Work history, education, certifications, testimonials |
+| `about.ts` | Story, values, philosophy, timeline |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To publish a blog post, add a markdown file to `content/blog` with frontmatter (`title`, `description`, `date`, `category`, `tags`). Reading time, RSS, sitemap, and SEO are automatic. Set `draft: true` to hide a post.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Outstanding TODOs
 
-## Deploy on Vercel
+Search the codebase for `TODO:` — the important ones:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Production domain** — set `NEXT_PUBLIC_SITE_URL` in Vercel and update `site.ts`.
+2. **Project links** — add `githubUrl` for each project in `projects.ts`.
+3. **Certifications** — add entries in `experience.ts` when earned.
+4. **Testimonials** — add 2–3 LinkedIn recommendations in `experience.ts`.
+5. **Contact form delivery** — currently opens the visitor's mail client. Wire `contact-form.tsx` to [Resend](https://resend.com) or Formspree for silent delivery.
+6. **Architecture images** — add real diagrams/screenshots to `public/images/projects`.
+7. **B.Tech year & location preference** — fill in `experience.ts` / `site.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying to Vercel
+
+1. Push this repository to GitHub.
+2. In [vercel.com/new](https://vercel.com/new), import the repo — the defaults work.
+3. Add environment variables: `NEXT_PUBLIC_SITE_URL` (your domain), optionally `GITHUB_TOKEN`.
+4. Deploy. The sitemap is at `/sitemap.xml`, RSS at `/rss.xml`.
+
+After the first deploy, submit the sitemap in [Google Search Console](https://search.google.com/search-console).
+
+## Maintenance
+
+- **Resume updates:** replace `public/resume/Vikas_Thamke_Resume.pdf` (keep the filename).
+- **Dependency updates:** `npm outdated`, then `npm update` and verify with `npm run build`.
+- **Lint & typecheck:** `npm run lint` and `npx tsc --noEmit` before pushing.
